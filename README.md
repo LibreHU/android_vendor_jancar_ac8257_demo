@@ -72,7 +72,12 @@ zip -0 YGPS.apk classes.dex && zip -d YGPS.apk 'META-INF/*'
 
 Vérifié : plus aucune instruction « quick », 2 892 méthodes relues ; seuls accès réseau : `127.0.0.1` (démon `mnld`).
 Empreintes : stock `YGPS.apk` sha256 `5e8828ec…65c3f7`, `YGPS.vdex` sha256 `b9337995…5b02e98` ; `classes.dex` sha256
-`9f768b3b…ada06` ; APK d'ici sha1 `e116fc47…a1dce2f`.
+`9f768b3b…ada06` ; APK d'ici sha1 `bb656da5…ba75c9bc4`.
+
+Orientation : le manifeste d'origine impose le portrait (`android:screenOrientation="portrait"`), ce qui fait
+tourner l'écran paysage de l'autoradio. Ici, cette seule valeur passe à `unspecified` (-1 : 4 octets à l'offset
+2724 du `AndroidManifest.xml` binaire, attribut `0x0101001e`) ; le reste de l'APK est identique. La build le
+re-signe avec la clé plate-forme. Avant ce changement : sha1 `e116fc47…a1dce2f`.
 
 ## Licence
 

@@ -65,7 +65,12 @@ zip -0 YGPS.apk classes.dex && zip -d YGPS.apk 'META-INF/*'
 
 Checked: no "quick" instruction left, 2,892 methods read back; only network access: `127.0.0.1` (`mnld` daemon).
 Hashes: stock `YGPS.apk` sha256 `5e8828ec…65c3f7`, `YGPS.vdex` sha256 `b9337995…5b02e98`; `classes.dex` sha256
-`9f768b3b…ada06`; APK here sha1 `e116fc47…a1dce2f`.
+`9f768b3b…ada06`; APK here sha1 `bb656da5…ba75c9bc4`.
+
+Orientation: the stock manifest forces portrait (`android:screenOrientation="portrait"`), which rotates the
+landscape screen of the head unit. Here only that value is changed to `unspecified` (-1: 4 bytes at offset 2724
+of the binary `AndroidManifest.xml`, attribute `0x0101001e`); the rest of the APK is identical. The build re-signs
+it with the platform key. Before this change: sha1 `e116fc47…a1dce2f`.
 
 ## Licence
 

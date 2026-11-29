@@ -24,6 +24,7 @@ big, specific to each unit: `.gitignore`).
 | `proprietary/lib{,64}/lib{atcavm,atcvobsub,dvr,logo,metazone}_jni.so` | same ROM | JNI libraries of `autochips.jar` |
 | `proprietary/lib{,64}/libusbdvr.so` | same ROM | needed by `libdvr_jni.so` (USB recording) |
 | `proprietary/app/AtcWatermark/AtcWatermark.apk` | same ROM, `/system/app` | watermark service (`com.autochips.watermarkservice`, system UID, persistent): serves `IWatermark/WatermarkService` (declared in the stock vendor manifest) to the 360° HAL (`avmhal`), which stamps date, time, GPS and speed on the 360° kit recordings; sends the time and the GPS position every second. Re-signed with the platform key (module `AtcWatermark`) |
+| `proprietary/app/YGPS/YGPS.apk` | same ROM, `/system/app/YGPS` (code-less APK + `oat/arm64/YGPS.vdex`) | MediaTek GNSS test tool (`com.mediatek.ygps`): satellites, position, GNSS engine restart (cold / warm / hot), TTFF test, NMEA log. Talks to the vendor GPS daemon (`mnld`, `127.0.0.1` and the `mtk_debugService2mnld` socket) and to the `vendor.mediatek.hardware.lbs@1.0` HAL. UID `android.uid.phone`: re-signed with the platform key (module `YGPS`). **No INTERNET permission** (location, GNSS commands, storage, wake lock, foreground service). Deodexed (see below), stock signature removed |
 | `proprietary/lib{,64}/libwatermark{,_config,_impl,_jni,_service}.so` | same ROM | native watermark server (Skia + FreeType rendering, `/vendor/etc/atc_watermark_config.xml`) |
 | `proprietary/bin/atcavm_server`, `proprietary/lib64/libmetazone.so` | same ROM | Autochips 360° server (fast display and recording of the 360° camera kit, "Record" client of the `avmhal` HAL) and its non-AOSP dependency; started by the tree's `rootdir/etc/init/atcavm_server.rc` (without the stock cpuset settings) |
 | `proprietary/lib{,64}/lib{dpframework_mtk,ged_sys,gralloc_extra_sys,graphics2d_ext,ion_mtk_sys,ion_ulit_sys,jpeg-alpha,pq_prot_mtk}.so`, `vendor.mediatek.hardware.{power,pq}@2.0.so` | same ROM | MediaTek dependencies of the watermark (NEEDED, extracted by `stock_extract_vendor.sh` on 14/11/2026; sha1 checked) |
@@ -53,6 +54,22 @@ Checksums: stock `autochips.jar` sha256 `364603c0…dec96`, `boot-autochips.vdex
 sha1 `18a76522…56fde3`.
 
 Checked before publishing: no MAC address, serial number nor certificate (Apple MFi or other) in these files.
+
+## Deodexing YGPS
+
+The stock `YGPS.apk` only holds its resources; its code is a compact dex (`cdex001`) in `oat/arm64/YGPS.vdex`
+(vdex 019). Same method as for `autochips.jar` (same tools, same hashes):
+
+```bash
+vdexExtractor -o out/ -i YGPS.vdex                       # -> out/YGPS_classes.cdex
+compact_dex_converter out/YGPS_classes.cdex              # -> dex 039
+d8 --release --min-api 28 --output d8out classes.dex     # r8 8.5.35 (Google Maven)
+zip -0 YGPS.apk classes.dex && zip -d YGPS.apk 'META-INF/*'
+```
+
+Checked: no "quick" instruction left, 2,892 methods read back; only network access: `127.0.0.1` (`mnld` daemon).
+Hashes: stock `YGPS.apk` sha256 `5e8828ec…65c3f7`, `YGPS.vdex` sha256 `b9337995…5b02e98`; `classes.dex` sha256
+`9f768b3b…ada06`; APK here sha1 `e116fc47…a1dce2f`.
 
 ## Licence
 

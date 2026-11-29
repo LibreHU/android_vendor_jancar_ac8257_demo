@@ -53,6 +53,7 @@ PRODUCT_COPY_FILES += \
     vendor/jancar/ac8257_demo/proprietary/lib/libwatermark_service.so:system/lib/libwatermark_service.so \
     vendor/jancar/ac8257_demo/proprietary/lib/libdpframework_mtk.so:system/lib/libdpframework_mtk.so \
     vendor/jancar/ac8257_demo/proprietary/lib/libged_sys.so:system/lib/libged_sys.so \
+    vendor/jancar/ac8257_demo/proprietary/lib/libged_kpi.so:system/lib/libged_kpi.so \
     vendor/jancar/ac8257_demo/proprietary/lib/libgralloc_extra_sys.so:system/lib/libgralloc_extra_sys.so \
     vendor/jancar/ac8257_demo/proprietary/lib/libgraphics2d_ext.so:system/lib/libgraphics2d_ext.so \
     vendor/jancar/ac8257_demo/proprietary/lib/libion_mtk_sys.so:system/lib/libion_mtk_sys.so \
@@ -68,6 +69,7 @@ PRODUCT_COPY_FILES += \
     vendor/jancar/ac8257_demo/proprietary/lib64/libwatermark_service.so:system/lib64/libwatermark_service.so \
     vendor/jancar/ac8257_demo/proprietary/lib64/libdpframework_mtk.so:system/lib64/libdpframework_mtk.so \
     vendor/jancar/ac8257_demo/proprietary/lib64/libged_sys.so:system/lib64/libged_sys.so \
+    vendor/jancar/ac8257_demo/proprietary/lib64/libged_kpi.so:system/lib64/libged_kpi.so \
     vendor/jancar/ac8257_demo/proprietary/lib64/libgralloc_extra_sys.so:system/lib64/libgralloc_extra_sys.so \
     vendor/jancar/ac8257_demo/proprietary/lib64/libgraphics2d_ext.so:system/lib64/libgraphics2d_ext.so \
     vendor/jancar/ac8257_demo/proprietary/lib64/libion_mtk_sys.so:system/lib64/libion_mtk_sys.so \

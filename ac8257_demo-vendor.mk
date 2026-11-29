@@ -81,4 +81,5 @@ PRODUCT_COPY_FILES += \
 
 PRODUCT_PACKAGES += \
     autochips \
-    AtcWatermark
+    AtcWatermark \
+    YGPS
